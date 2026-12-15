@@ -141,9 +141,9 @@ const disableDrawerTooltips = (drawerNode) => {
  * @private
  */
 const disableButtonTooltip = (button, enableOnBlur) => {
-    if (button.hasAttribute('data-original-title')) {
+    if (button.hasAttribute('data-bs-original-title')) {
         Tooltip.getInstance(button).disable();
-        button.setAttribute('title', button.dataset.originalTitle);
+        button.setAttribute('title', button.dataset.bsOriginalTitle);
     } else {
         button.dataset.disabledToggle = button.dataset.toggle;
         button.removeAttribute('data-bs-toggle');
@@ -424,7 +424,7 @@ export default class Drawers {
 
         // Remove open tooltip if still visible.
         let openButton = getDrawerOpenButton(this.drawerNode.id);
-        if (openButton && openButton.hasAttribute('data-original-title')) {
+        if (openButton && openButton.hasAttribute('data-bs-original-title')) {
             Tooltip.getInstance(openButton)?.hide();
         }
 
@@ -496,7 +496,7 @@ export default class Drawers {
         // Hide close button and header content while the drawer is hiding to prevent glitchy effects.
         const closeButton = this.drawerNode.querySelector(SELECTORS.CLOSEBTN);
         // Remove the close button tooltip if visible.
-        if (closeButton.hasAttribute('data-original-title')) {
+        if (closeButton.hasAttribute('data-bs-original-title')) {
             Tooltip.getInstance(closeButton)?.hide();
         }
 
